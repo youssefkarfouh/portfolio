@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-serif-latin), Georgia, serif;
+  --color-paper: #eeece7;
+  --color-ink: #161614;
+  --color-night: #0f0f0e;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-night);
+}
+
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+::selection {
+  background: #161614;
+  color: #eeece7;
+}
+
+/* Film grain over dark areas, as an inline SVG so it costs no request. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.word {
+  display: inline-block;
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.fade {
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes glow {
+  0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.9; }
+  50% { transform: translate(-50%, 2%) scale(1.06); opacity: 1; }
+}
+
+.glow {
+  animation: glow 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .word, .fade, .glow { animation: none; }
+}
+
+
+/* ── Scroll reveal (see components/reveal.tsx) ── */
+.reveal-on [data-reveal]:not([data-reveal="words"]) {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+.reveal-on [data-reveal].is-in:not([data-reveal="words"]) {
+  opacity: 1;
+  transform: none;
+}
+.rw {
+  display: inline-block;
+}
+.reveal-on [data-reveal="words"] .rw {
+  opacity: 0;
+  transform: translateY(0.5em);
+  filter: blur(6px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.7s ease;
+  transition-delay: calc(var(--i) * 45ms);
+}
+.reveal-on [data-reveal="words"].is-in .rw {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on [data-reveal]:not([data-reveal="words"]),
+  .reveal-on [data-reveal="words"] .rw {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── "How I work" line art (components/art.tsx) ── */
+.reveal-on .art .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.6, 0, 0.2, 1);
+  transition-delay: calc(300ms + var(--a, 0) * 180ms);
+}
+.reveal-on .is-in .art .draw { stroke-dashoffset: 0; }
+
+/* layers: stacked planes breathe apart and back */
+.art-layers .layer { animation: art-float 4s ease-in-out infinite; animation-delay: calc(var(--a) * -0.35s); }
+@keyframes art-float { 50% { transform: translateY(calc((var(--a) - 1) * 3px)); } }
+
+/* graph: a signal lights the nodes one after another */
+.art-graph .node { transform-box: fill-box; transform-origin: center; animation: art-node 3.6s ease-in-out infinite; animation-delay: calc(var(--a) * 0.3s); }
+@keyframes art-node { 0%, 30%, 100% { fill: #eeece7; transform: none; } 12% { fill: currentColor; transform: scale(1.25); } }
+
+/* pulse: a bright segment runs along the line */
+.art-pulse .trace { stroke-dasharray: 0.14 0.86; stroke-dashoffset: 1; animation: art-trace 2.8s linear infinite; }
+@keyframes art-trace { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .art *, .reveal-on .art .draw { animation: none !important; transition: none !important; stroke-dashoffset: 0; }
+  .art-pulse .trace { display: none; }
+}
+
+/* ── Project logos as one-colour marks (ProjectLogo in portfolio.tsx) ── */
+.logo-mark {
+  /* mask-image is set inline (a url() in a custom property would resolve against this stylesheet) */
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
