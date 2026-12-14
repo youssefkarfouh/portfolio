@@ -136,10 +136,10 @@ const jobText: Pick<en.Job, "role" | "period" | "summary">[] = [
       "+25 % de taux de clics sur les campagnes grâce à de nouveaux templates d'e-mails, et pages optimisées pour Goal.ma et Linformation.ma.",
   },
   {
-    role: "Développeur Front-End",
+    role: "Intégrateur Web",
     period: "Sept. 2019 – Juil. 2020",
     summary:
-      "Pages et landing pages responsives pour inwi.ma, portail digital d'un grand opérateur télécom marocain, en composants réutilisables avec l'équipe design.",
+      "Intégration de maquettes Figma et InDesign en interfaces responsives et fonctionnelles (HTML, CSS, Bootstrap, JavaScript, jQuery), dont les pages et landing pages d'inwi.ma, portail digital d'un grand opérateur télécom marocain.",
   },
 ];
 export const experience: en.Job[] = en.experience.map((j, i) => ({ ...j, ...jobText[i] }));

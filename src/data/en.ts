@@ -263,13 +263,13 @@ export const experience: Job[] = [
     stack: ["HTML", "CSS", "JavaScript", "Bootstrap"],
   },
   {
-    role: "Front-End Developer",
+    role: "Web Integrator",
     company: "Mobiblanc",
     logo: "mobiblanc.webp",
     period: "Sep 2019 – Jul 2020",
     summary:
-      "Responsive pages and landing pages for inwi.ma, the digital portal of a major Moroccan telecom operator, built as reusable components with the design team.",
-    stack: ["HTML", "CSS", "JavaScript", "Twig"],
+      "Turned Figma and InDesign mockups into functional, responsive interfaces with HTML, CSS, Bootstrap, JavaScript and jQuery, including pages and landing pages for inwi.ma, the digital portal of a major Moroccan telecom operator.",
+    stack: ["HTML", "CSS", "Bootstrap", "JavaScript", "jQuery"],
   },
 ];
 
