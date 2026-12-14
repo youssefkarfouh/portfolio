@@ -7,6 +7,8 @@ import { BackToTop } from "@/components/back-to-top";
 import { Words } from "@/components/words";
 import { content, type Lang, type Project } from "@/data";
 
+const companyBase = process.env.NEXT_PUBLIC_PREVIEW ? "companies/" : "/companies/";
+
 const wrap = "mx-auto w-full max-w-5xl px-5 sm:px-8";
 const eyebrow = "font-mono text-[11px] tracking-[0.2em] uppercase";
 const pill =
@@ -110,7 +112,23 @@ export function Portfolio({ lang }: { lang: Lang }) {
                 style={{ "--d": i } as React.CSSProperties}
                 className="grid gap-1 border-b border-ink/10 py-6 first:border-t sm:grid-cols-[1fr_1.4fr_auto] sm:items-center sm:gap-8"
               >
-                <p className="text-xl font-semibold tracking-tight">{j.company}</p>
+                <p className="flex items-center gap-3 text-xl font-semibold tracking-tight">
+                  {j.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- tiny pre-optimised WebP, fixed size
+                    <img
+                      src={`${companyBase}${j.logo}`}
+                      alt=""
+                      width={32}
+                      height={32}
+                      loading="lazy"
+                      decoding="async"
+                      className="size-8 shrink-0 rounded-lg ring-1 ring-ink/10"
+                    />
+                  ) : (
+                    <span aria-hidden className="size-8 shrink-0 rounded-lg border border-dashed border-ink/20" />
+                  )}
+                  {j.company}
+                </p>
                 <div>
                   <p className="text-[15px]">{j.role}</p>
                   <p className="mt-1 text-sm leading-relaxed text-ink/55">{j.summary}</p>

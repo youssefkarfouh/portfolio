@@ -227,6 +227,8 @@ export const projects: Project[] = [
 export type Job = {
   role: string;
   company: string;
+  /** Square logo in public/companies (96×96 WebP), shown before the company name. */
+  logo?: string;
   period: string;
   summary: string;
   stack: string[];
@@ -236,6 +238,7 @@ export const experience: Job[] = [
   {
     role: "Front-End Developer",
     company: "Peaqock Financials",
+    logo: "peaqock.webp",
     period: "Jan 2023 – Present",
     summary:
       "Building and maintaining B2B platforms for the Afreximbank-initiated Africa Trade Gateway ecosystem and fintech products, across Angular, React and Next.js.",
@@ -244,6 +247,7 @@ export const experience: Job[] = [
   {
     role: "Front-End Developer (Salesforce Pardot)",
     company: "BayBridgeDigital",
+    logo: "baybridgedigital.webp",
     period: "Apr 2022 – Nov 2022",
     summary:
       "Responsive email templates compatible with Outlook, Gmail and Apple Mail, plus landing pages and lead-capture forms built from Figma designs.",
@@ -252,6 +256,7 @@ export const experience: Job[] = [
   {
     role: "Front-End Developer",
     company: "Wibday",
+    logo: "wibday.webp",
     period: "Aug 2021 – Mar 2022",
     summary:
       "Lifted campaign click-through rate by 25% with new responsive email templates, and built performance-focused pages for Goal.ma and Linformation.ma.",
@@ -260,6 +265,7 @@ export const experience: Job[] = [
   {
     role: "Front-End Developer",
     company: "Mobiblanc",
+    logo: "mobiblanc.webp",
     period: "Sep 2019 – Jul 2020",
     summary:
       "Responsive pages and landing pages for inwi.ma, the digital portal of a major Moroccan telecom operator, built as reusable components with the design team.",
