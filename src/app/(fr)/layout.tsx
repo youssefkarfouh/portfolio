@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { content } from "@/data";
 import { latinFonts } from "../fonts";
 import "../globals.css";
+import { siteUrl } from "../site";
 
 const { profile } = content.fr;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://youssefkarfouh.dev"),
+  metadataBase: new URL(siteUrl),
   title: `${profile.name} | ${profile.role}`,
   description: profile.headline,
   alternates: { canonical: "/fr", languages: { en: "/", fr: "/fr" } },
