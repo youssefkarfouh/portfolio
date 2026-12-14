@@ -23,4 +23,4 @@ Requires Node.js 20.9 or newer.
 
 ## Deploy
 
-Works on any Next.js host (e.g. Vercel). Set your real domain in `metadataBase` in `src/app/(en)/layout.tsx` and `src/app/(fr)/layout.tsx`.
+Deployed on Netlify at https://youssefkarfouh.me. The domain is set once in `src/app/site.ts` and used by both layouts, `sitemap.xml` and `robots.txt`.

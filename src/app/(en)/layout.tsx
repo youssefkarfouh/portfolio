@@ -2,13 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { content } from "@/data";
 import { latinFonts } from "../fonts";
 import "../globals.css";
+import { siteUrl } from "../site";
 
 const { profile } = content.en;
 const description = `${profile.role}, ${profile.focus.toLowerCase()}. ${profile.headline}`;
 
 export const metadata: Metadata = {
-  // TODO(youssef): set your real domain once deployed.
-  metadataBase: new URL("https://youssefkarfouh.dev"),
+  metadataBase: new URL(siteUrl),
   title: `${profile.name} | ${profile.role}`,
   description,
   alternates: { canonical: "/", languages: { en: "/", fr: "/fr" } },
