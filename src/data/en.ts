@@ -183,18 +183,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "B2B Matchmaking",
-    tagline: "Connects businesses across the ecosystem around deals.",
-    stack: ["Angular", "RxJS", "SSE"],
-    period: "2024",
-    short: "B2B",
-    highlights: [
-      "Deals module: create, edit and share deals with selected companies, with attachments and comments.",
-      "Matches and a company directory with advanced filters, plus an admin side with role-based permissions.",
-      "Real-time chat and notifications over Server-Sent Events.",
-    ],
-  },
-  {
     // TODO(youssef): not on the CV. Description inferred from commit messages; please confirm wording and stack.
     name: "COMESA Trade Negotiations",
     url: "https://comesa.peaqock.com/",
