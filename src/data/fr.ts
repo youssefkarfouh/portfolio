@@ -87,15 +87,6 @@ const projectText: Pick<en.Project, "name" | "tagline" | "highlights">[] = [
     ],
   },
   {
-    name: "B2B Matchmaking",
-    tagline: "Met en relation les entreprises de l'écosystème autour de deals.",
-    highlights: [
-      "Module de deals : création, modification et partage avec des entreprises choisies, avec pièces jointes et commentaires.",
-      "Matches et annuaire d'entreprises avec filtres avancés, plus un espace admin avec permissions par rôle.",
-      "Chat et notifications en temps réel via Server-Sent Events.",
-    ],
-  },
-  {
     name: "COMESA : négociations commerciales",
     tagline: "Une plateforme où les États membres négocient des offres de commerce de services.",
     highlights: [
